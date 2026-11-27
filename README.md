@@ -54,10 +54,61 @@ node studio/video/scripts/produzir.mjs exemplo
 Depois:
 1. Coloque seus logos em `marca/logos/` e as fontes em `marca/fontes/`.
 2. Responda o **[QUESTIONARIO.md](QUESTIONARIO.md)**. Pode ser direto no arquivo, ou pedindo ao Claude para responder com você.
-3. Se for usar voz sintética, copie `studio/voz/.env.exemplo` para `studio/voz/.env` e cole a chave.
+3. Se for usar voz sintética, conecte o Gemini (próxima seção).
 4. Abra o Claude Code na pasta e diga: **"crie meu estúdio"**.
 
 A skill `criar-estudio` monta a sua skill de vídeo, a identidade (`studio/video/src/marca.json`), os personagens, as regras e a memória, e valida tudo renderizando o exemplo com a sua marca. Daí em diante, é só pedir: *"faz um Reel sobre…"*.
+
+## Conectando o Gemini (voz sintética)
+A narração usa a **Gemini TTS**, a API de voz do Google. Ela tem dezenas de vozes, incluindo vozes nativas em português do Brasil, e é dirigida por instruções de interpretação ("sarcástico", "acolhedor", "ritmo de internet"…). Se você vai narrar com a própria voz ou com o CapCut, pule esta seção.
+
+### 1. Criar a chave
+1. Entre em **[aistudio.google.com/apikey](https://aistudio.google.com/apikey)** com a sua conta Google.
+2. Clique em **Create API key** (Criar chave de API) e escolha um projeto do Google Cloud. Se não tiver nenhum, o AI Studio cria um.
+3. Copie a chave, que começa com `AIza…`.
+
+### 2. Colocar a chave no estúdio
+```bash
+cp studio/voz/.env.exemplo studio/voz/.env      # Windows (PowerShell): copy studio\voz\.env.exemplo studio\voz\.env
+```
+Abra `studio/voz/.env` num editor e troque `cole_sua_chave_aqui` pela sua chave:
+```
+GEMINI_API_KEY=AIza...sua-chave...
+```
+Se preferir, defina a variável de ambiente `GEMINI_API_KEY` no sistema. O estúdio procura nos dois lugares.
+
+### 3. Conferir
+```bash
+node studio/video/scripts/verificar-ambiente.mjs   # a linha "Voice Studio: chave GEMINI_API_KEY" deve ficar ✓
+node studio/voz/servidor.mjs                       # abre o Voice Studio em http://127.0.0.1:4747
+```
+- No terminal deve aparecer `chave Gemini: configurada`.
+- No Voice Studio, clique em **Atualizar catálogo** para baixar a lista oficial de vozes, com gênero e descrição. Essa consulta não gera áudio e não custa nada, e é ela que libera o filtro **"pt-BR nativas"** (vozes com sotaque brasileiro de verdade).
+- Gere uma amostra de teste. O Voice Studio **mostra o custo estimado e pede confirmação antes**.
+
+### 4. Escolher a voz
+1. Ouça e compare as amostras no Voice Studio. Elas ficam salvas no computador: ouvir de novo é grátis.
+2. Ajuste a direção (sarcasmo, humor, emoção, velocidade, pausas, entonação) e marque favoritas.
+3. Clique em **Definir padrão** e confirme "ouvi e aprovo". A voz vira um perfil permanente em `marca/vozes/perfis.json`, e todos os vídeos da série passam a usá-la.
+
+### Quanto custa
+- Na faixa de **US$ 0,01 a 0,02 por minuto de narração** (gemini-3.8-flash-tts). Uma amostra de teste custa cerca de US$ 0,003. Os preços ficam em `studio/voz/precos.json`; confira a [página oficial de preços](https://aistudio.google.com/docs/pricing), porque eles mudam.
+- Os modelos de voz têm **nível gratuito**. Se o projeto da chave **não tiver faturamento ativado**, as gerações saem de graça dentro do limite diário (veja seus limites em [aistudio.google.com/rate-limit](https://aistudio.google.com/rate-limit)). Com o faturamento ativado, cada geração é cobrada.
+- O estúdio **nunca gera sem mostrar a estimativa**. Na narração dos vídeos, `sincronizar.mjs <id> --voz` só gera com `--confirmar-custo`. O gasto real (tokens e US$) fica registrado em `studio/voz/custos.json`.
+
+### Segurança da chave
+- `studio/voz/.env` já está no `.gitignore`: **nunca** faça commit da chave. Antes de subir para o GitHub, confira com `git status`.
+- A chave fica só no servidor local (`127.0.0.1`). Ela não vai para o navegador nem para os arquivos de entrega.
+- Se a chave vazar, apague-a em [aistudio.google.com/apikey](https://aistudio.google.com/apikey) e crie outra.
+
+### Problemas comuns
+| Sintoma | O que fazer |
+|---|---|
+| `chave Gemini: AUSENTE` | O arquivo precisa se chamar exatamente `studio/voz/.env` (não `.env.exemplo` nem `.env.txt`), com `GEMINI_API_KEY=` sem espaços nem aspas |
+| Erro 400 / 403 | Chave errada ou projeto sem acesso à API: gere outra chave no AI Studio |
+| Erro 429 (limite) | Atingiu o limite do nível gratuito: espere o dia virar ou ative o faturamento no projeto |
+| Voz em sotaque estrangeiro | Prefira as vozes do filtro **"pt-BR nativas"** no Voice Studio |
+| Palavra pronunciada errado | Escreva-a como se fala no roteiro, ou ajuste a instrução de direção |
 
 ## Estrutura
 ```
