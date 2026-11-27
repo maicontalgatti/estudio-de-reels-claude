@@ -1,0 +1,40 @@
+{
+ "//": "30 vozes oficiais do Gemini TTS (nome e característica exatamente como na documentação, conferida em 26/11/2026). 'genero' é percepção comum, NÃO oficial — quando a chave estiver configurada, o servidor substitui pelo gênero informado pela API (GET /v1beta/voices).",
+ "fonte": "https://aistudio.google.com/docs/speech-generation",
+ "vozes": [
+  {"nome": "Zephyr", "caracteristica": "Bright", "pt": "brilhante", "genero": "feminina"},
+  {"nome": "Puck", "caracteristica": "Upbeat", "pt": "animada, para cima", "genero": "masculina"},
+  {"nome": "Charon", "caracteristica": "Informative", "pt": "informativa", "genero": "masculina"},
+  {"nome": "Kore", "caracteristica": "Firm", "pt": "firme", "genero": "feminina"},
+  {"nome": "Fenrir", "caracteristica": "Excitable", "pt": "agitada, empolgável", "genero": "masculina"},
+  {"nome": "Leda", "caracteristica": "Youthful", "pt": "jovem", "genero": "feminina"},
+  {"nome": "Orus", "caracteristica": "Firm", "pt": "firme", "genero": "masculina"},
+  {"nome": "Aoede", "caracteristica": "Breezy", "pt": "leve, arejada", "genero": "feminina"},
+  {"nome": "Callirrhoe", "caracteristica": "Easy-going", "pt": "tranquila", "genero": "feminina"},
+  {"nome": "Autonoe", "caracteristica": "Bright", "pt": "brilhante", "genero": "feminina"},
+  {"nome": "Enceladus", "caracteristica": "Breathy", "pt": "soprosa", "genero": "masculina"},
+  {"nome": "Iapetus", "caracteristica": "Clear", "pt": "clara", "genero": "masculina"},
+  {"nome": "Umbriel", "caracteristica": "Easy-going", "pt": "tranquila", "genero": "masculina"},
+  {"nome": "Algieba", "caracteristica": "Smooth", "pt": "suave", "genero": "masculina"},
+  {"nome": "Despina", "caracteristica": "Smooth", "pt": "suave", "genero": "feminina"},
+  {"nome": "Erinome", "caracteristica": "Clear", "pt": "clara", "genero": "feminina"},
+  {"nome": "Algenib", "caracteristica": "Gravelly", "pt": "rouca, granulada", "genero": "masculina"},
+  {"nome": "Rasalgethi", "caracteristica": "Informative", "pt": "informativa", "genero": "masculina"},
+  {"nome": "Laomedeia", "caracteristica": "Upbeat", "pt": "animada, para cima", "genero": "feminina"},
+  {"nome": "Achernar", "caracteristica": "Soft", "pt": "macia", "genero": "feminina"},
+  {"nome": "Alnilam", "caracteristica": "Firm", "pt": "firme", "genero": "masculina"},
+  {"nome": "Schedar", "caracteristica": "Even", "pt": "equilibrada", "genero": "masculina"},
+  {"nome": "Gacrux", "caracteristica": "Mature", "pt": "madura", "genero": "feminina"},
+  {"nome": "Pulcherrima", "caracteristica": "Forward", "pt": "direta, projetada", "genero": "feminina"},
+  {"nome": "Achird", "caracteristica": "Friendly", "pt": "amigável", "genero": "masculina"},
+  {"nome": "Zubenelgenubi", "caracteristica": "Casual", "pt": "casual", "genero": "masculina"},
+  {"nome": "Vindemiatrix", "caracteristica": "Gentle", "pt": "gentil", "genero": "feminina"},
+  {"nome": "Sadachbia", "caracteristica": "Lively", "pt": "viva, animada", "genero": "masculina"},
+  {"nome": "Sadaltager", "caracteristica": "Knowledgeable", "pt": "conhecedora, segura", "genero": "masculina"},
+  {"nome": "Sulafat", "caracteristica": "Warm", "pt": "calorosa", "genero": "feminina"}
+ ],
+ "loteInicial": {
+  "vozes": ["Puck", "Sadachbia", "Zubenelgenubi", "Fenrir", "Achird", "Umbriel", "Charon", "Algenib"],
+  "texto": "Oi! Esse é um teste de voz do estúdio. Se você gostou do jeito que eu falo, me escolhe como a voz oficial da série."
+ }
+}

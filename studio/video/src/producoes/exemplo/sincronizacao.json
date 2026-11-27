@@ -1,0 +1,183 @@
+{
+ "serie": "Exemplo",
+ "episodio": "Boas-vindas ao estúdio",
+ "slug": "exemplo",
+ "fps": 30,
+ "perfilVoz": "estudio",
+ "respiroFinal": 0.6,
+ "cauda": 2.8,
+ "antecipacao": 0.12,
+ "cenas": [
+  {
+   "id": "gancho",
+   "transicaoSaida": "whip"
+  },
+  {
+   "id": "como",
+   "transicaoSaida": "celulas"
+  },
+  {
+   "id": "proximo",
+   "transicaoSaida": "flash"
+  },
+  {
+   "id": "assinatura"
+  }
+ ],
+ "falas": [
+  {
+   "id": "F00",
+   "cena": "gancho",
+   "texto": "Seu *primeiro* vídeo saiu do *forno*.",
+   "inicio": 0.3,
+   "fim": 2.6,
+   "palavras": [
+    {
+     "t": "Seu",
+     "i": 0.3
+    },
+    {
+     "t": "primeiro",
+     "i": 0.571
+    },
+    {
+     "t": "vídeo",
+     "i": 1.179
+    },
+    {
+     "t": "saiu",
+     "i": 1.619
+    },
+    {
+     "t": "do",
+     "i": 1.89
+    },
+    {
+     "t": "forno",
+     "i": 2.16
+    }
+   ]
+  },
+  {
+   "id": "F01",
+   "cena": "como",
+   "texto": "Primeiro o *roteiro*, depois a *voz*, as *legendas* na palavra exata e o controle de *qualidade*.",
+   "inicio": 3,
+   "fim": 8.4,
+   "palavras": [
+    {
+     "t": "Primeiro",
+     "i": 3
+    },
+    {
+     "t": "o",
+     "i": 3.467
+    },
+    {
+     "t": "roteiro",
+     "i": 3.675
+    },
+    {
+     "t": "depois",
+     "i": 4.142
+    },
+    {
+     "t": "a",
+     "i": 4.48
+    },
+    {
+     "t": "voz",
+     "i": 4.688
+    },
+    {
+     "t": "as",
+     "i": 4.895
+    },
+    {
+     "t": "legendas",
+     "i": 5.103
+    },
+    {
+     "t": "na",
+     "i": 5.57
+    },
+    {
+     "t": "palavra",
+     "i": 5.778
+    },
+    {
+     "t": "exata",
+     "i": 6.245
+    },
+    {
+     "t": "e",
+     "i": 6.713
+    },
+    {
+     "t": "o",
+     "i": 6.92
+    },
+    {
+     "t": "controle",
+     "i": 7.128
+    },
+    {
+     "t": "de",
+     "i": 7.595
+    },
+    {
+     "t": "qualidade",
+     "i": 7.803
+    }
+   ]
+  },
+  {
+   "id": "F02",
+   "cena": "proximo",
+   "texto": "Agora responda o *questionário* e monte o seu estúdio.",
+   "inicio": 8.8,
+   "fim": 12.2,
+   "palavras": [
+    {
+     "t": "Agora",
+     "i": 8.8
+    },
+    {
+     "t": "responda",
+     "i": 9.302
+    },
+    {
+     "t": "o",
+     "i": 9.803
+    },
+    {
+     "t": "questionário",
+     "i": 10.026
+    },
+    {
+     "t": "e",
+     "i": 10.667
+    },
+    {
+     "t": "monte",
+     "i": 10.89
+    },
+    {
+     "t": "o",
+     "i": 11.252
+    },
+    {
+     "t": "seu",
+     "i": 11.475
+    },
+    {
+     "t": "estúdio",
+     "i": 11.698
+    }
+   ]
+  }
+ ],
+ "fonte": "manual",
+ "narracao": "Seu primeiro vídeo saiu do forno.\nPrimeiro o roteiro, depois a voz, as legendas na palavra exata e o controle de qualidade.\nAgora responda o questionário e monte o seu estúdio.",
+ "instrucoes": "Tempos em segundos. Ajuste manual: edite inicio/fim das falas (apague \"palavras\" para redistribuir) e rode `node studio/video/scripts/sincronizar.mjs exemplo --manual`. Deslocar uma cena: \"deslocamento\" (s) na cena. Importar áudio do CapCut: `--audio caminho/do/arquivo.mp3`. Depois: `node studio/video/scripts/produzir.mjs exemplo`."
+}

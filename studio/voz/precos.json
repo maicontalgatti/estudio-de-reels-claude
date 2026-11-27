@@ -1,0 +1,29 @@
+{
+ "//": "Preços do Gemini TTS (USD por 1M tokens, nível Standard pago). Conferidos em 26/11/2026 em https://aistudio.google.com/docs/pricing — reconferir periodicamente e atualizar aqui.",
+ "conferidoEm": "2026-11-26",
+ "fonte": "https://aistudio.google.com/docs/pricing",
+ "tokensPorSegundoAudio": 25,
+ "modelos": {
+  "gemini-3.8-flash-tts": {
+   "nome": "Gemini 3.8 Flash TTS",
+   "nivelGratuito": true,
+   "faixas": [
+    {"ate": "2026-12-31", "entrada": 0.5, "saida": 9.0},
+    {"de": "2027-01-01", "entrada": 1.0, "saida": 18.0}
+   ]
+  },
+  "gemini-3.8-flash-lite-tts": {
+   "nome": "Gemini 3.8 Flash-Lite TTS",
+   "nivelGratuito": true,
+   "faixas": [
+    {"ate": "2026-12-31", "entrada": 0.5, "saida": 6.0},
+    {"de": "2027-01-01", "entrada": 1.0, "saida": 12.0}
+   ]
+  },
+  "gemini-3.1-flash-tts-preview": {
+   "nome": "Gemini 3.1 Flash TTS Preview",
+   "nivelGratuito": true,
+   "faixas": [{"entrada": 1.0, "saida": 20.0}]
+  }
+ }
+}

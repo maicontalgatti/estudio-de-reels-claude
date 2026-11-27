@@ -1,0 +1,29 @@
+# Segredos — NUNCA versionar
+.env
+**/.env
+!**/.env.exemplo
+.claude/settings.local.json
+
+# Dependências e binários (restaurados com verificar-ambiente --reparar)
+node_modules/
+.remotion/
+studio/video/vozes/venv/
+studio/video/vozes/_downloads/
+*.onnx
+studio/video/vozes/kokoro/voices-v1.0.bin
+
+# Gerados pelo Voice Studio (cache local e dados da conta)
+studio/voz/amostras/*
+!studio/voz/amostras/.gitkeep
+studio/voz/custos.json
+studio/voz/estado.json
+studio/voz/catalogo-api.json
+
+# Gerados nas produções do exemplo (recriados por sincronizar/produzir)
+studio/video/public/producoes/exemplo/
+reels/exemplo/
+
+# Temporários
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,34 @@
+{
+  "name": "estudio-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "verificar": "node scripts/verificar-ambiente.mjs",
+    "reparar": "node scripts/verificar-ambiente.mjs --reparar",
+    "studio": "remotion studio",
+    "produzir": "node scripts/produzir.mjs",
+    "tipos": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.547",
+    "@remotion/cli": "4.0.547",
+    "@remotion/fonts": "4.0.547",
+    "@remotion/media": "4.0.547",
+    "@remotion/media-utils": "4.0.547",
+    "@remotion/noise": "4.0.547",
+    "@remotion/paths": "4.0.547",
+    "@remotion/renderer": "4.0.547",
+    "@remotion/shapes": "4.0.547",
+    "@remotion/transitions": "4.0.547",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.12",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

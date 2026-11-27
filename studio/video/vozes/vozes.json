@@ -1,0 +1,22 @@
+{
+ "//": "Catálogo de vozes locais e gratuitas do estúdio. 'padrao' = voz usada por sincronizar.mjs --voz (sem argumento). Escolha no provador: node studio/video/scripts/provador-vozes.mjs",
+ "padrao": null,
+ "velocidadePadrao": 1.0,
+ "pausas": {"inicio": 0.15, "frase": 0.25, "fala": 0.38},
+ "pronuncia": {
+  "//": "Só afeta o áudio gerado (legendas mantêm o texto original). Ajuste aqui se alguma palavra soar errada.",
+  "IA": "i-á",
+  "VPS": "vê pê ésse",
+  "Claude": "Clód",
+  "backups": "békaps",
+  "Systems": "Sístems"
+ },
+ "vozes": {
+  "piper-faber": {"nome": "Faber", "motor": "piper", "modelo": "piper/vozes/pt_BR-faber-medium.onnx", "genero": "masculina", "licenca": "Piper (GPL, motor) · dados CC0 · base hifi_tts_92 (Hi-Fi TTS, CC BY 4.0)"},
+  "piper-cadu": {"nome": "Cadu", "motor": "piper", "modelo": "piper/vozes/pt_BR-cadu-medium.onnx", "genero": "masculina", "licenca": "Piper (GPL, motor) · dados CC0 · base rdh (CC0)"},
+  "piper-jeff": {"nome": "Jeff", "motor": "piper", "modelo": "piper/vozes/pt_BR-jeff-medium.onnx", "genero": "masculina", "licenca": "Piper (GPL, motor) · dados CC0 · base rdh (CC0)"},
+  "kokoro-dora": {"nome": "Dora", "motor": "kokoro", "voz": "pf_dora", "genero": "feminina", "licenca": "Kokoro-82M · Apache 2.0"},
+  "kokoro-alex": {"nome": "Alex", "motor": "kokoro", "voz": "pm_alex", "genero": "masculina", "licenca": "Kokoro-82M · Apache 2.0"},
+  "kokoro-santa": {"nome": "Santa", "motor": "kokoro", "voz": "pm_santa", "genero": "masculina", "licenca": "Kokoro-82M · Apache 2.0"}
+ }
+}

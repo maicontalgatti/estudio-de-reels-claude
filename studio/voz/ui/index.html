@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Voice Studio</title>
+<style>
+@font-face{font-family:'Plex Mono';src:url(/fonts/IBMPlexMono-400-latin.woff2) format('woff2');font-weight:400}
+@font-face{font-family:'Plex Mono';src:url(/fonts/IBMPlexMono-500-latin.woff2) format('woff2');font-weight:500}
+:root{--navy:#0E1428;--navy2:#151C35;--navy3:#1E2747;--deep:#0A0F20;--green:#BAFF29;--white:#F1F1F1;--muted:rgba(241,241,241,.66);--faint:rgba(241,241,241,.38);--line:rgba(241,241,241,.10);--red:#FF4D5E;--sans:"Inter","Segoe UI",'Segoe UI',sans-serif;--mono:'Plex Mono',Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--white);font:500 15px/1.45 var(--sans);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;background-attachment:fixed}
+button,select,input,textarea{font:inherit;color:inherit}
+.mono{font-family:var(--mono)}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:18px;padding:14px 28px;background:rgba(10,15,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header img{height:30px}
+.tag{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+.sp{flex:1}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:99px;border:1px solid var(--line);font:500 12px var(--mono);color:var(--muted);white-space:nowrap}
+.chip.ok{border-color:var(--green);color:var(--green)}.chip.err{border-color:var(--red);color:var(--red)}
+.wrap{display:grid;grid-template-columns:400px 1fr;gap:24px;padding:24px 28px 60px;align-items:start}
+@media (max-width:1000px){.wrap{grid-template-columns:1fr}}
+aside{position:sticky;top:78px;display:flex;flex-direction:column;gap:16px;max-height:calc(100vh - 96px);overflow:auto;padding-right:4px}
+.panel{background:var(--navy2);border:1px solid var(--line);border-radius:18px;padding:18px}
+.panel h3{margin:0 0 12px;font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+.panel h3 span{color:var(--faint)}
+textarea{width:100%;background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:12px;resize:vertical;line-height:1.45}
+textarea:focus,select:focus,input:focus{outline:2px solid var(--green);outline-offset:1px}
+select,input[type=search]{width:100%;background:var(--deep);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.hint{font:400 12px/1.4 var(--mono);color:var(--faint);margin-top:6px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.btn{cursor:pointer;border:1px solid var(--line);background:var(--navy3);border-radius:10px;padding:8px 12px;font-weight:700;transition:.15s}
+.btn:hover{border-color:var(--green)}
+.btn.pri{background:var(--green);color:var(--navy);border-color:var(--green)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.sel{border-color:var(--green);color:var(--green)}
+.eixo{display:grid;grid-template-columns:118px 1fr 26px;align-items:center;gap:10px;margin:6px 0}
+.eixo label{font-weight:700;font-size:14px}
+.eixo small{grid-column:2;display:flex;justify-content:space-between;font:400 11px var(--mono);color:var(--faint);margin-top:-8px}
+.eixo output{font:500 13px var(--mono);color:var(--green);text-align:right}
+input[type=range]{width:100%;accent-color:var(--green)}
+.custo{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.custo b{font:900 26px var(--sans);color:var(--green)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.toolbar .s{width:220px;margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.card{background:var(--navy2);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px;position:relative}
+.card.padrao{box-shadow:0 0 0 2px var(--green)}
+.card .top{display:flex;align-items:flex-start;gap:10px}
+.card h2{margin:0;font:900 30px/1 var(--sans);letter-spacing:-.02em}
+.card .car{color:var(--muted)}
+.card .car b{color:var(--white)}
+.badge{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:var(--green);color:var(--navy)}
+.gen{font:500 11px var(--mono);color:var(--faint)}
+.player{background:var(--deep);border-radius:14px;padding:10px 12px;min-height:66px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.player audio{width:100%;height:34px}
+.player .meta{font:400 11px var(--mono);color:var(--faint)}
+.player .vazio{font:400 13px var(--mono);color:var(--faint)}
+.player .aviso{font:400 11px var(--mono);color:#FFC860}
+.acoes{display:flex;gap:8px;flex-wrap:wrap}
+.acoes .btn{flex:1;white-space:nowrap}
+.star{font-size:18px;line-height:1;padding:8px 12px;flex:0!important}
+.star.on{color:var(--green);border-color:var(--green)}
+dialog{background:var(--navy2);color:var(--white);border:1px solid var(--green);border-radius:20px;padding:24px;max-width:560px;width:92vw}
+dialog::backdrop{background:rgba(5,8,16,.72)}
+dialog h2{margin:0 0 6px;font:900 26px var(--sans)}
+dialog table{width:100%;border-collapse:collapse;font:400 13px var(--mono);margin:12px 0}
+dialog td{padding:5px 0;border-bottom:1px solid var(--line)}
+dialog td:last-child{text-align:right}
+dialog .linha{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+.radio{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.radio label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.radio input{accent-color:var(--green);margin-top:4px}
+pre{white-space:pre-wrap;background:var(--deep);border-radius:10px;padding:10px;font:400 12px/1.4 var(--mono);color:var(--muted);margin:8px 0}
+.prog{height:6px;border-radius:3px;background:var(--navy3);overflow:hidden;margin-top:10px}
+.prog i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
+.erro{color:var(--red);font:400 13px var(--mono)}
+.perfil{font-size:14px;padding:8px 0;border-bottom:1px solid var(--line)}
+.perfil:last-child{border:0}
+.perfil b{color:var(--green)}
+.toast{position:fixed;right:24px;bottom:24px;background:var(--green);color:var(--navy);font-weight:700;padding:12px 18px;border-radius:12px;opacity:0;transform:translateY(10px);transition:.25s;z-index:20}
+.toast.on{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<header>
+  <img src="/logo.png" alt="logo" />
+  <span class="tag">Voice Studio / Gemini TTS</span>
+  <span class="sp"></span>
+  <span id="chipChave" class="chip">verificando chave…</span>
+  <span id="chipGasto" class="chip">gasto registrado: —</span>
+  <button class="btn ghost" id="btnCatalogo" title="Busca gênero e descrição oficiais na API (listagem, sem gerar áudio)">Atualizar catálogo</button>
+</header>
+
+<div class="wrap">
+  <aside>
+    <section class="panel">
+      <h3>01 / Texto de teste</h3>
+      <textarea id="texto" rows="6"></textarea>
+      <div class="hint">Tags aceitas pelo Gemini: &lt;short pause&gt; &lt;laugh&gt; &lt;sigh&gt; &lt;gasp&gt;</div>
+    </section>
+
+    <section class="panel">
+      <h3>02 / Modelo</h3>
+      <select id="modelo"></select>
+      <div class="hint" id="precoModelo"></div>
+    </section>
+
+    <section class="panel">
+      <h3>03 / Direção artística</h3>
+      <div class="presets" id="presets"></div>
+      <div id="eixos"></div>
+      <textarea id="extras" rows="2" placeholder="Instruções extras (opcional, ex.: 'like a friend telling an absurd story')"></textarea>
+      <div class="hint" style="display:flex;justify-content:space-between;margin-top:12px"><span>Instrução enviada ao modelo</span><label><input type="checkbox" id="editarEstilo" /> editar à mão</label></div>
+      <textarea id="estilo" rows="4" readonly></textarea>
+    </section>
+
+    <section class="panel">
+      <h3>04 / Custo</h3>
+      <div class="custo"><span>Por amostra (estimado)</span><b id="custoUnit">—</b></div>
+      <div class="hint" id="custoDet"></div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px">
+        <button class="btn pri" id="btnLote">Gerar lote inicial (8 vozes)</button>
+        <button class="btn" id="btnFavs">Gerar para as favoritas</button>
+      </div>
+      <div class="prog" id="prog" hidden><i></i></div>
+      <div class="hint">Áudios ficam salvos em studio/voz/amostras: ouvir de novo é grátis. Só se paga ao gerar texto/voz/direção inéditos.</div>
+    </section>
+
+    <section class="panel">
+      <h3>05 / Perfis aprovados <span>(permanentes)</span></h3>
+      <div id="perfis"></div>
+    </section>
+  </aside>
+
+  <main>
+    <div class="toolbar" id="filtros"></div>
+    <div class="grid" id="grid"></div>
+  </main>
+</div>
+
+<dialog id="dlgCusto">
+  <h2>Confirmar geração</h2>
+  <div class="mono" style="color:var(--muted);font-size:13px" id="dlgModelo"></div>
+  <table id="dlgTabela"></table>
+  <div class="custo"><span>Total estimado</span><b id="dlgTotal"></b></div>
+  <div class="hint" id="dlgNota"></div>
+  <div class="linha"><button class="btn ghost" value="cancel" id="dlgCancelar">Cancelar</button><button class="btn pri" id="dlgOk">Gerar</button></div>
+</dialog>
+
+<dialog id="dlgPerfil">
+  <h2>Definir como voz padrão</h2>
+  <div id="perfilResumo"></div>
+  <div class="radio">
+    <label><input type="radio" name="escopo" value="serie-principal" checked /><span><b>Série principal</b><br /><span class="hint">Voz da série/personagem principal. Todos os episódios usam esta voz.</span></span></label>
+    <label><input type="radio" name="escopo" value="estudio" /><span><b>Padrão do estúdio</b><br /><span class="hint">Vídeos institucionais e outros Reels narrados.</span></span></label>
+  </div>
+  <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="ouvi" style="accent-color:var(--green)" /> Ouvi a amostra e aprovo esta voz com esta direção.</label>
+  <div class="linha"><button class="btn ghost" id="perfilCancelar">Cancelar</button><button class="btn pri" id="perfilOk" disabled>Salvar perfil</button></div>
+</dialog>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import {EIXOS, PRESETS, montarEstilo} from '/direcao.mjs';
+
+const $ = (s) => document.querySelector(s);
+const usd = (v) => 'US$ ' + (v < 0.01 ? v.toFixed(4) : v.toFixed(3));
+let E = null; // estado do servidor
+let filtro = 'lote';
+let busca = '';
+let direcao = {...PRESETS.storytelling};
+const tocar = {};
+
+async function api(rota, corpo) {
+  const r = await fetch(rota, corpo ? {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(corpo)} : undefined);
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.erro || r.status);
+  return j;
+}
+function toast(m) {
+  const t = $('#toast');
+  t.textContent = m;
+  t.classList.add('on');
+  setTimeout(() => t.classList.remove('on'), 2600);
+}
+const estiloAtual = () => ($('#editarEstilo').checked ? $('#estilo').value : montarEstilo({...direcao, extras: $('#extras').value}));
+const textoAtual = () => $('#texto').value.trim();
+const modeloAtual = () => $('#modelo').value;
+
+// ───── direção ─────
+function montarDirecao() {
+  $('#presets').innerHTML = Object.entries(PRESETS).map(([k, p]) => `<button class="btn ghost" data-p="${k}">${p.nome}</button>`).join('');
+  $('#presets').onclick = (e) => {
+    const k = e.target.dataset.p;
+    if (!k) return;
+    direcao = {...PRESETS[k]};
+    $('#extras').value = direcao.extras || '';
+    desenharEixos();
+    atualizar();
+  };
+  desenharEixos();
+}
+function desenharEixos() {
+  $('#eixos').innerHTML = EIXOS.map((x) => `<div class="eixo"><label for="e-${x.id}">${x.rotulo}</label><input type="range" min="0" max="10" step="1" id="e-${x.id}" value="${direcao[x.id] ?? 5}"><output>${direcao[x.id] ?? 5}</output><small><span>${x.min}</span><span>${x.max}</span></small></div>`).join('');
+  EIXOS.forEach((x) =>
+    $(`#e-${x.id}`).addEventListener('input', (e) => {
+      direcao[x.id] = +e.target.value;
+      direcao.vazio = false;
+      e.target.nextElementSibling.textContent = e.target.value;
+      atualizar();
+    }),
+  );
+}
+
+// ───── custo ─────
+let tEst;
+function atualizar() {
+  if (!$('#editarEstilo').checked) $('#estilo').value = estiloAtual();
+  clearTimeout(tEst);
+  tEst = setTimeout(async () => {
+    const r = await api('/api/estimar', {modelo: modeloAtual(), velocidade: direcao.velocidade, itens: [{voz: 'Puck', texto: textoAtual(), estilo: estiloAtual()}]});
+    const i = r.itens[0];
+    $('#custoUnit').textContent = usd(i.usd);
+    $('#custoDet').textContent = `≈ ${i.segundos}s de áudio · ${i.tokensEntrada} tokens de entrada × US$ ${i.precoEntrada}/1M + ${i.tokensSaida} de áudio × US$ ${i.precoSaida}/1M${i.nivelGratuito ? ' · este modelo tem nível gratuito (custo 0 se sua chave estiver nele)' : ''}`;
+    desenharGrid();
+  }, 200);
+}
+
+// ───── catálogo ─────
+function amostrasDe(voz) {
+  return E.amostras.filter((a) => a.voz === voz);
+}
+function amostraAtual(voz) {
+  return E.amostras.find((a) => a.voz === voz && a.modelo === modeloAtual() && a.texto.trim() === textoAtual() && (a.estilo || '').trim() === estiloAtual().trim());
+}
+function desenharFiltros() {
+  const f = [
+    ['lote', 'Lote inicial'],
+    ['todas', 'Principais (30)'],
+    ['nativas', `pt-BR nativas (${(E.catalogo.nativas || []).length})`],
+    ['comediante', 'Comediantes / narradores'],
+    ['masculina', 'Masculinas'],
+    ['feminina', 'Femininas'],
+    ['favoritas', '★ Favoritas'],
+    ['amostra', 'Com amostra'],
+  ];
+  $('#filtros').innerHTML = f.map(([k, r]) => `<button class="btn ghost ${filtro === k ? 'sel' : ''}" data-f="${k}">${r}</button>`).join('') + `<button class="btn ghost" id="seq">▶ Ouvir em sequência</button><input type="search" class="s" id="busca" placeholder="buscar voz…" value="${busca}">`;
+  $('#filtros').onclick = (e) => {
+    if (e.target.dataset.f) {
+      filtro = e.target.dataset.f;
+      desenharFiltros();
+      desenharGrid();
+    }
+  };
+  $('#busca').oninput = (e) => {
+    busca = e.target.value.toLowerCase();
+    desenharGrid();
+  };
+  $('#seq').onclick = ouvirSequencia;
+}
+function vozesVisiveis() {
+  const lote = E.catalogo.loteInicial.vozes;
+  const todas = [...E.catalogo.vozes, ...(E.catalogo.nativas || [])];
+  return todas
+    .filter((v) => {
+      if (busca && !(v.nome + (v.exibicao || '') + v.caracteristica + v.pt + (v.descricaoApi || '')).toLowerCase().includes(busca)) return false;
+      if (filtro === 'lote') return lote.includes(v.nome);
+      if (filtro === 'todas') return !v.nativa;
+      if (filtro === 'nativas') return v.nativa;
+      if (filtro === 'comediante') return /comedian|storyteller|narrator|influencer|radio host/i.test(v.caracteristica + ' ' + (v.descricaoApi || ''));
+      if (filtro === 'masculina' || filtro === 'feminina') return v.genero === filtro;
+      if (filtro === 'favoritas') return E.estado.favoritas.includes(v.nome);
+      if (filtro === 'amostra') return amostrasDe(v.nome).length > 0;
+      return true;
+    })
+    .sort((a, b) => (filtro === 'lote' ? lote.indexOf(a.nome) - lote.indexOf(b.nome) : 0));
+}
+function desenharGrid() {
+  if (!E) return;
+  const padroes = Object.entries(E.perfis);
+  $('#grid').innerHTML = vozesVisiveis()
+    .map((v) => {
+      const atual = amostraAtual(v.nome);
+      const outras = amostrasDe(v.nome);
+      const mostra = atual || outras[0];
+      const fav = E.estado.favoritas.includes(v.nome);
+      const deste = padroes.filter(([, p]) => p.voz === v.nome).map(([k]) => (k === 'estudio' ? 'padrão estúdio' : 'padrão ' + k));
+      return `<article class="card ${deste.length ? 'padrao' : ''}" data-voz="${v.nome}">
+  <div class="top"><div style="flex:1"><h2 ${v.nativa ? 'style="font-size:24px"' : ''}>${v.exibicao || v.nome}</h2>${v.nativa ? `<div class="gen" style="color:var(--green)">id: ${v.nome} · nativa pt-BR</div>` : ''}<div class="car"><b>${v.caracteristica}</b> · ${v.pt}</div></div>${deste.map((d) => `<span class="badge">${d}</span>`).join('')}</div>
+  <div class="gen">${v.genero}${v.generoOficial ? ' · gênero oficial (API)' : ' · gênero não oficial'}${v.pitch ? ' · tom ' + v.pitch : ''}${v.descricaoApi ? '<br>' + v.descricaoApi : ''}</div>
+  <div class="player">${
+    mostra
+      ? `<audio controls preload="none" src="/amostras/${mostra.arquivo}"></audio><div class="meta">${mostra.segundos}s · ${usd(mostra.custo?.usd ?? 0)} · ${mostra.modelo} · ${new Date(mostra.criadoEm).toLocaleString('pt-BR')}${outras.length > 1 ? ` · ${outras.length} amostras salvas` : ''}</div>${atual ? '' : '<div class="aviso">amostra de outro texto/direção — gere para ouvir a direção atual</div>'}`
+      : '<div class="vazio">sem amostra ainda</div>'
+  }</div>
+  ${outras.length > 1 ? `<select data-hist="${v.nome}">${outras.map((a) => `<option value="${a.arquivo}" ${a === mostra ? 'selected' : ''}>${new Date(a.criadoEm).toLocaleString('pt-BR')} · ${a.modelo.replace('gemini-', '')} · ${a.direcao?.nome || 'personalizada'}</option>`).join('')}</select>` : ''}
+  <div class="acoes">
+    <button class="btn ${atual ? 'ghost' : 'pri'}" data-acao="gerar" ${atual || !E.chave ? 'disabled' : ''}>${atual ? 'Já gerada ✓' : E.chave ? 'Gerar amostra' : 'Sem chave'}</button>
+    <button class="btn star ${fav ? 'on' : ''}" data-acao="fav" title="Favorita">${fav ? '★' : '☆'}</button>
+    <button class="btn" data-acao="padrao" ${mostra ? '' : 'disabled title="Gere e ouça uma amostra antes"'}>Definir padrão</button>
+  </div>
+</article>`;
+    })
+    .join('');
+}
+$('#grid').addEventListener('change', (e) => {
+  const v = e.target.dataset.hist;
+  if (v) e.target.closest('.card').querySelector('audio').src = '/amostras/' + e.target.value;
+});
+$('#grid').addEventListener('play', (e) => document.querySelectorAll('audio').forEach((a) => a !== e.target && a.pause()), true);
+$('#grid').addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-acao]');
+  if (!b) return;
+  const voz = b.closest('.card').dataset.voz;
+  if (b.dataset.acao === 'fav') {
+    E.estado = await api('/api/favorita', {voz});
+    desenharGrid();
+  }
+  if (b.dataset.acao === 'gerar') gerar([voz]);
+  if (b.dataset.acao === 'padrao') abrirPerfil(voz);
+});
+
+// ───── geração com confirmação de custo ─────
+async function gerar(vozes) {
+  if (!E.chave) return toast('Configure a chave GEMINI_API_KEY em studio/voz/.env');
+  const estilo = estiloAtual();
+  const texto = textoAtual();
+  const est = await api('/api/estimar', {modelo: modeloAtual(), velocidade: direcao.velocidade, itens: vozes.map((voz) => ({voz, texto, estilo}))});
+  if (!est.novos) return toast('Todas já estão salvas — ouvir é grátis.');
+  $('#dlgModelo').textContent = `${modeloAtual()} · direção: ${direcao.nome || 'personalizada'}`;
+  $('#dlgTabela').innerHTML = est.itens.map((i) => `<tr><td>${i.voz}</td><td>${i.cache ? 'já salva · grátis' : `≈ ${i.segundos}s · ${usd(i.usd)}`}</td></tr>`).join('');
+  $('#dlgTotal').textContent = usd(est.totalUsd);
+  $('#dlgNota').textContent = `Gasto registrado até agora: ${usd(E.custos.totalUsd)}. Estimativa pelos preços de ${E.precos.conferidoEm} (${E.precos.fonte}). O custo real (tokens devolvidos pela API) fica no livro-caixa studio/voz/custos.json.`;
+  const ok = await new Promise((res) => {
+    $('#dlgOk').onclick = () => res(true);
+    $('#dlgCancelar').onclick = () => res(false);
+    $('#dlgCusto').showModal();
+  });
+  $('#dlgCusto').close();
+  if (!ok) return;
+  const fila = est.itens.filter((i) => !i.cache);
+  $('#prog').hidden = false;
+  let n = 0;
+  for (const i of fila) {
+    try {
+      await api('/api/gerar', {confirmado: true, modelo: modeloAtual(), voz: i.voz, texto, estilo, direcao: {...direcao, extras: $('#extras').value}});
+    } catch (err) {
+      toast(`${i.voz}: ${err.message}`);
+    }
+    n++;
+    $('#prog i').style.width = (100 * n) / fila.length + '%';
+    await carregar();
+  }
+  setTimeout(() => ($('#prog').hidden = true), 800);
+  toast(`${n} amostra(s) gerada(s) e salva(s).`);
+}
+$('#btnLote').onclick = () => gerar(E.catalogo.loteInicial.vozes);
+$('#btnFavs').onclick = () => (E.estado.favoritas.length ? gerar(E.estado.favoritas) : toast('Marque favoritas com ☆ primeiro.'));
+
+async function ouvirSequencia() {
+  const audios = [...document.querySelectorAll('#grid audio')];
+  for (const a of audios) {
+    a.closest('.card').scrollIntoView({behavior: 'smooth', block: 'center'});
+    a.currentTime = 0;
+    await a.play().catch(() => {});
+    await new Promise((r) => (a.onended = r));
+  }
+}
+
+// ───── perfil permanente ─────
+function abrirPerfil(voz) {
+  const am = amostraAtual(voz) || amostrasDe(voz)[0];
+  $('#perfilResumo').innerHTML = `<pre>voz:     ${voz}
+modelo:  ${am.modelo}
+direção: ${am.direcao?.nome || 'personalizada'}
+estilo:  ${am.estilo || '(sem instrução)'}</pre><div class="hint">Será salvo exatamente como na amostra ouvida (${new Date(am.criadoEm).toLocaleString('pt-BR')}).</div>`;
+  $('#ouvi').checked = false;
+  $('#perfilOk').disabled = true;
+  $('#ouvi').onchange = () => ($('#perfilOk').disabled = !$('#ouvi').checked);
+  $('#perfilCancelar').onclick = () => $('#dlgPerfil').close();
+  $('#perfilOk').onclick = async () => {
+    const escopo = document.querySelector('input[name=escopo]:checked').value;
+    await api('/api/perfil', {escopo, voz, modelo: am.modelo, estilo: am.estilo, direcao: am.direcao, amostraId: am.id});
+    $('#dlgPerfil').close();
+    toast(`${voz} salva como ${escopo === 'estudio' ? 'padrão do estúdio' : 'voz de ' + escopo}.`);
+    await carregar();
+  };
+  $('#dlgPerfil').showModal();
+}
+function desenharPerfis() {
+  const p = Object.entries(E.perfis);
+  $('#perfis').innerHTML = p.length
+    ? p.map(([k, v]) => `<div class="perfil"><div class="hint" style="margin:0">${k === 'estudio' ? 'PADRÃO DO ESTÚDIO' : k.toUpperCase()}</div><b>${v.voz}</b> · ${v.modelo}<br><span class="hint">${v.direcao?.nome || 'personalizada'} · aprovado em ${v.aprovadoEm}</span></div>`).join('')
+    : '<div class="hint" style="margin:0">Nenhuma voz aprovada ainda. Ouça, compare e defina a padrão.</div>';
+}
+
+// ───── carga ─────
+async function carregar() {
+  E = await api('/api/estado');
+  const ch = $('#chipChave');
+  ch.className = 'chip ' + (E.chave ? 'ok' : 'err');
+  ch.textContent = E.chave ? '● chave Gemini ok' : '● sem chave (studio/voz/.env)';
+  $('#chipGasto').textContent = `gasto registrado: ${usd(E.custos.totalUsd)} · ${E.custos.chamadas.length} geração(ões)`;
+  $('#btnLote').disabled = $('#btnFavs').disabled = !E.chave;
+  desenharPerfis();
+  desenharGrid();
+}
+async function iniciar() {
+  E = await api('/api/estado');
+  $('#texto').value = E.estado.ultimoTexto || E.catalogo.loteInicial.texto;
+  if (E.estado.ultimaDirecao) direcao = {...E.estado.ultimaDirecao};
+  $('#extras').value = direcao.extras || '';
+  $('#modelo').innerHTML = Object.entries(E.precos.modelos).map(([id, m]) => `<option value="${id}">${m.nome} — ${id}</option>`).join('');
+  if (E.estado.ultimoModelo) $('#modelo').value = E.estado.ultimoModelo;
+  const preco = () => {
+    const m = E.precos.modelos[modeloAtual()];
+    $('#precoModelo').textContent = m.faixas.map((f) => `${f.ate ? 'até ' + f.ate : f.de ? 'a partir de ' + f.de : 'atual'}: entrada US$ ${f.entrada} · áudio US$ ${f.saida} por 1M tokens`).join(' | ') + (m.nivelGratuito ? ' · tem nível gratuito' : '');
+  };
+  $('#modelo').onchange = () => (preco(), atualizar());
+  preco();
+  montarDirecao();
+  desenharFiltros();
+  $('#texto').oninput = atualizar;
+  $('#extras').oninput = atualizar;
+  $('#editarEstilo').onchange = (e) => {
+    $('#estilo').readOnly = !e.target.checked;
+    atualizar();
+  };
+  $('#estilo').oninput = () => $('#editarEstilo').checked && atualizar();
+  $('#btnCatalogo').onclick = async () => {
+    try {
+      const r = await api('/api/atualizar-catalogo', {});
+      toast(`Catálogo da API: ${r.total} vozes`);
+      carregar();
+    } catch (e) {
+      toast(e.message);
+    }
+  };
+  await carregar();
+  atualizar();
+}
+iniciar();
+</script>
+</body>
+</html>

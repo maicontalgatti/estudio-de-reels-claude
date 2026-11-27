@@ -1,0 +1,16 @@
+{
+  "name": "estudio-qa",
+  "version": "1.0.0",
+  "description": "Navegador para o QA dos vídeos (playwright-core)",
+  "main": "index.js",
+  "scripts": {
+    "verificar": "node video/scripts/verificar-ambiente.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "playwright-core": "1.56.1"
+  }
+}

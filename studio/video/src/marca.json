@@ -1,0 +1,42 @@
+{
+ "//": "Identidade da marca. GERADO pela skill criar-estudio a partir do QUESTIONARIO.md. Os valores abaixo são um EXEMPLO neutro.",
+ "nome": "Sua Marca",
+ "site": "suamarca.com.br",
+ "assinatura": "Sua frase de assinatura aqui",
+ "cores": {
+  "fundo": "#13161D",
+  "fundo2": "#1B1F29",
+  "fundo3": "#252A37",
+  "escuro": "#0A0C11",
+  "destaque": "#FF7A45",
+  "destaqueSuave": "rgba(255,122,69,.14)",
+  "texto": "#F3F1EE",
+  "muted": "rgba(243,241,238,.66)",
+  "faint": "rgba(243,241,238,.34)",
+  "line": "rgba(243,241,238,.10)"
+ },
+ "fontes": {
+  "titulo": "Inter",
+  "mono": "JetBrains Mono",
+  "arquivos": []
+ },
+ "formato": {
+  "largura": 1080,
+  "altura": 1920,
+  "fps": 30
+ },
+ "areaSegura": {
+  "top": 250,
+  "bottom": 420,
+  "left": 72,
+  "right": 150
+ },
+ "recorteCapa": {
+  "top": 240,
+  "bottom": 1680
+ },
+ "logos": {
+  "principal": "",
+  "simbolo": ""
+ }
+}

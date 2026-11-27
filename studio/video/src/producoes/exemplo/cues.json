@@ -1,0 +1,258 @@
+{
+ "//": "GERADO por scripts/sincronizar.mjs a partir de sincronizacao.json (manual). Não editar à mão.",
+ "slug": "exemplo",
+ "fps": 30,
+ "durationInFrames": 468,
+ "transition": 8,
+ "transicoes": {
+  "whip": 8,
+  "whipReverso": 8,
+  "flash": 6,
+  "crt": 12,
+  "glitch": 8,
+  "slash": 14,
+  "push": 10,
+  "celulas": 14,
+  "ctrlv": 12,
+  "succao": 14,
+  "puxar": 12,
+  "notificacao": 12,
+  "carregando": 16,
+  "calendario": 14,
+  "relogio": 14,
+  "barras": 14,
+  "despertador": 14,
+  "envelope": 14,
+  "pane": 12,
+  "energia": 16,
+  "poeira": 14,
+  "plugue": 12,
+  "pagina": 14,
+  "postit": 14,
+  "embaralhar": 14,
+  "corte": 0
+ },
+ "scenes": {
+  "gancho": [
+   0,
+   86
+  ],
+  "como": [
+   86,
+   260
+  ],
+  "proximo": [
+   260,
+   384
+  ],
+  "assinatura": [
+   384,
+   468
+  ]
+ },
+ "saidas": {
+  "gancho": "whip",
+  "como": "celulas",
+  "proximo": "flash"
+ },
+ "transitions": {
+  "86": "whip",
+  "260": "celulas",
+  "384": "flash"
+ },
+ "narracao": null,
+ "ultimaCenaFalada": "proximo",
+ "falas": [
+  {
+   "id": "F00",
+   "cena": "gancho",
+   "a": 9,
+   "b": 78,
+   "palavras": [
+    {
+     "t": "Seu",
+     "f": 9,
+     "fim": 17
+    },
+    {
+     "t": "primeiro",
+     "f": 17,
+     "fim": 35,
+     "k": "g"
+    },
+    {
+     "t": "vídeo",
+     "f": 35,
+     "fim": 49
+    },
+    {
+     "t": "saiu",
+     "f": 49,
+     "fim": 57
+    },
+    {
+     "t": "do",
+     "f": 57,
+     "fim": 65
+    },
+    {
+     "t": "forno",
+     "f": 65,
+     "fim": 78,
+     "k": "g",
+     "p": "."
+    }
+   ]
+  },
+  {
+   "id": "F01",
+   "cena": "como",
+   "a": 90,
+   "b": 252,
+   "palavras": [
+    {
+     "t": "Primeiro",
+     "f": 90,
+     "fim": 104
+    },
+    {
+     "t": "o",
+     "f": 104,
+     "fim": 110
+    },
+    {
+     "t": "roteiro",
+     "f": 110,
+     "fim": 124,
+     "k": "g",
+     "p": ","
+    },
+    {
+     "t": "depois",
+     "f": 124,
+     "fim": 134
+    },
+    {
+     "t": "a",
+     "f": 134,
+     "fim": 141
+    },
+    {
+     "t": "voz",
+     "f": 141,
+     "fim": 147,
+     "k": "g",
+     "p": ","
+    },
+    {
+     "t": "as",
+     "f": 147,
+     "fim": 153
+    },
+    {
+     "t": "legendas",
+     "f": 153,
+     "fim": 167,
+     "k": "g"
+    },
+    {
+     "t": "na",
+     "f": 167,
+     "fim": 173
+    },
+    {
+     "t": "palavra",
+     "f": 173,
+     "fim": 187
+    },
+    {
+     "t": "exata",
+     "f": 187,
+     "fim": 201
+    },
+    {
+     "t": "e",
+     "f": 201,
+     "fim": 208
+    },
+    {
+     "t": "o",
+     "f": 208,
+     "fim": 214
+    },
+    {
+     "t": "controle",
+     "f": 214,
+     "fim": 228
+    },
+    {
+     "t": "de",
+     "f": 228,
+     "fim": 234
+    },
+    {
+     "t": "qualidade",
+     "f": 234,
+     "fim": 252,
+     "k": "g",
+     "p": "."
+    }
+   ]
+  },
+  {
+   "id": "F02",
+   "cena": "proximo",
+   "a": 264,
+   "b": 366,
+   "palavras": [
+    {
+     "t": "Agora",
+     "f": 264,
+     "fim": 279
+    },
+    {
+     "t": "responda",
+     "f": 279,
+     "fim": 294
+    },
+    {
+     "t": "o",
+     "f": 294,
+     "fim": 301
+    },
+    {
+     "t": "questionário",
+     "f": 301,
+     "fim": 320,
+     "k": "g"
+    },
+    {
+     "t": "e",
+     "f": 320,
+     "fim": 327
+    },
+    {
+     "t": "monte",
+     "f": 327,
+     "fim": 338
+    },
+    {
+     "t": "o",
+     "f": 338,
+     "fim": 344
+    },
+    {
+     "t": "seu",
+     "f": 344,
+     "fim": 351
+    },
+    {
+     "t": "estúdio",
+     "f": 351,
+     "fim": 366,
+     "p": "."
+    }
+   ]
+  }
+ ]
+}
